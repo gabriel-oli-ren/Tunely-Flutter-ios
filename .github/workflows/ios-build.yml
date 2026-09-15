@@ -26,14 +26,21 @@ jobs:
 
       - name: Build iOS IPA (Unsigned)
         run: |
-          # Build IPA without code signing for AltStore/Sideloadly
-          flutter build ipa --release --no-codesign
+          # Build iOS app for device architecture (arm64) without code signing
+          flutter build ios --release --no-codesign
+
+      - name: Create IPA from .app
+        run: |
+          # Manually create IPA from the built .app file
+          mkdir -p Payload
+          cp -r build/ios/iphoneos/Runner.app Payload/
+          zip -r tunely-ios-unsigned.ipa Payload
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
           name: tunely-ios-unsigned
-          path: build/ios/ipa/*.ipa
+          path: tunely-ios-unsigned.ipa
           retention-days: 30
 
       - name: Create build summary
