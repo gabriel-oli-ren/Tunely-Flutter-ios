@@ -30,7 +30,6 @@ class LiquidGlassButton extends StatelessWidget {
           blur: 8,
           glassColor: Color(0x1AFFFFFF),
           lightIntensity: 1.2,
-          outlineIntensity: 0.3,
         ),
         shape: LiquidRoundedSuperellipse(borderRadius: borderRadius),
         child: Material(
@@ -80,7 +79,6 @@ class LiquidGlassCard extends StatelessWidget {
           blur: blur,
           glassColor: glassColor ?? const Color(0x1AFFFFFF),
           lightIntensity: 1.0,
-          outlineIntensity: 0.4,
         ),
         shape: LiquidRoundedSuperellipse(borderRadius: borderRadius),
         child: Padding(
@@ -153,13 +151,12 @@ class LiquidGlassListItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LiquidGlass(
+    return LiquidGlass.withOwnLayer(
       settings: const LiquidGlassSettings(
         thickness: 12,
         blur: 8,
         glassColor: Color(0x1AFFFFFF),
         lightIntensity: 1.0,
-        outlineIntensity: 0.4,
       ),
       shape: LiquidRoundedSuperellipse(borderRadius: 12),
       child: InkWell(
@@ -238,7 +235,6 @@ class LiquidGlassTabBar extends StatelessWidget {
         blur: 20,
         glassColor: Color(0x1AFFFFFF),
         lightIntensity: 1.0,
-        outlineIntensity: 0.4,
       ),
       shape: LiquidRoundedSuperellipse(borderRadius: 0),
       child: Container(

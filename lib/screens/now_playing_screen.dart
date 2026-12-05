@@ -18,7 +18,9 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
 
   @override
   void dispose() {
-    _youtubeController.dispose();
+    if (_isControllerInitialized) {
+      _youtubeController.dispose();
+    }
     super.dispose();
   }
 
@@ -45,7 +47,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
   String _formatTime(double seconds) {
     final mins = (seconds / 60).floor();
     final secs = (seconds % 60).floor();
-    return '${mins}:${secs.toString().padStart(2, '0')}';
+    return '$mins:${secs.toString().padLeft(2, '0')}';
   }
 
   @override
@@ -141,13 +143,6 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
                     showVideoProgressIndicator: false,
                     onEnded: (meta) {
                       musicProvider.playNext();
-                    },
-                    onPlayerStateChanged: (state) {
-                      if (state == PlayerState.playing) {
-                        musicProvider.togglePlayPause();
-                      } else if (state == PlayerState.paused) {
-                        musicProvider.togglePlayPause();
-                      }
                     },
                   ),
                 ),

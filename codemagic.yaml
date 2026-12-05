@@ -25,7 +25,12 @@ workflows:
         script: flutter pub get
           
       - name: Build iOS (Release)
-        script: flutter build ios --release --no-codesign
+        script: |
+          if ! flutter --verbose build ios --release --no-codesign > tunely-ios-build.log 2>&1; then
+            tail -n 120 tunely-ios-build.log
+            exit 1
+          fi
+          tail -n 12 tunely-ios-build.log
           
       - name: Create IPA
         script: |
@@ -44,6 +49,7 @@ workflows:
           
     artifacts:
       - tunely-ios.ipa
+      - tunely-ios-build.log
       
     publishing:
       email:
